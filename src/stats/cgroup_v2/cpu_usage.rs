@@ -38,12 +38,11 @@ fn get_cpu_usage_usec<P: CgroupV2Provider>(provider: &P) -> io::Result<u64> {
     let lines = provider.get_cgroup_v2_cpu_stat()?;
 
     for line in lines {
-        if line.starts_with("usage_usec") {
-            if let Some(value_str) = line.split_whitespace().nth(1) {
-                if let Ok(value) = value_str.parse::<u64>() {
-                    return Ok(value);
-                }
-            }
+        if line.starts_with("usage_usec")
+            && let Some(value_str) = line.split_whitespace().nth(1)
+            && let Ok(value) = value_str.parse::<u64>()
+        {
+            return Ok(value);
         }
     }
 
