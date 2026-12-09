@@ -48,17 +48,17 @@ fn get_hierarchical_memory_limit<P: CgroupV1Provider>(provider: &P) -> io::Resul
 
     for line in lines {
         if line.starts_with("hierarchical_memory_limit ") {
-            if let Some(value_str) = line.split_whitespace().nth(1) {
-                if let Ok(value) = value_str.parse::<u64>() {
-                    if value >= get_no_limit_value() {
-                        return Err(io::Error::new(
-                            io::ErrorKind::InvalidData,
-                            "hierarchical_memory_limit indicates no limit, cannot determine the actual memory limit",
-                        ));
-                    }
-
-                    return Ok(value);
+            if let Some(value_str) = line.split_whitespace().nth(1)
+                && let Ok(value) = value_str.parse::<u64>()
+            {
+                if value >= get_no_limit_value() {
+                    return Err(io::Error::new(
+                        io::ErrorKind::InvalidData,
+                        "hierarchical_memory_limit indicates no limit, cannot determine the actual memory limit",
+                    ));
                 }
+
+                return Ok(value);
             }
 
             return Err(io::Error::new(
